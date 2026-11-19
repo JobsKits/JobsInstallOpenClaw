@@ -21,7 +21,7 @@
   - [8. 启动 Dashboard](#jobs-toc-heading-12)
 - [四、实际目录结构](#repository-layout)
 - [五、安装入口流程](#repository-script-flows)
-  - [install@OpenClaw.command](#jobs-toc-heading-15)
+  - [【MacOS】install@OpenClaw.command](#jobs-toc-heading-15)
 
 </details>
 <!-- jobs-toc:end -->
@@ -128,12 +128,12 @@ pnpm openclaw onboard --install-daemon
 ```text
 🦞JobsInstallOpenClaw/
 ├── README.md / LICENSE / icon.png
-└── install@OpenClaw.command                # 在已有官方源码目录上安装构建
+└── 【MacOS】install@OpenClaw.command/                # 在已有官方源码目录上安装构建
 ```
 
 ## 五、<span id="repository-script-flows">安装入口流程</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
-### <span id="jobs-toc-heading-15" data-jobs-toc="v2">[install@OpenClaw.command](./install@OpenClaw.command)</span><!-- jobs-toc:heading-end -->
+### <span id="jobs-toc-heading-15" data-jobs-toc="v2">[【MacOS】install@OpenClaw.command](./【MacOS】install@OpenClaw.command/【MacOS】install@OpenClaw.command)</span><!-- jobs-toc:heading-end -->
 
 > **目的：** 在本地已下载的 OpenClaw 官方源码上准备依赖、构建并打开 Dashboard。
 
