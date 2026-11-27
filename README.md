@@ -126,7 +126,7 @@ pnpm openclaw onboard --install-daemon
 ## 四、<span id="repository-layout">实际目录结构</span> <a href="#前言" style="font-size:17px; color:green;"><b>🔼</b></a> <a href="#🔚" style="font-size:17px; color:green;"><b>🔽</b></a>
 
 ```text
-🦞JobsInstallOpenClaw/
+【MacOS】🦞JobsInstallOpenClaw/
 ├── README.md / LICENSE / icon.png
 └── 【MacOS】install@OpenClaw.command/                # 在已有官方源码目录上安装构建
 ```
