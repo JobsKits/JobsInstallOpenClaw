@@ -1,5 +1,7 @@
 # <span id="前言">🦞[**OpenClaw**](https://github.com/openclaw/openclaw)安装脚本</span>
 
+![Platform MacOS](https://img.shields.io/badge/platform-MacOS-2563eb) ![Tool OpenClaw](https://img.shields.io/badge/tool-OpenClaw-0369a1)
+
 ![Jobs出品，必属精品](https://picsum.photos/1500/400)
 
 <!-- jobs-toc:start -->
