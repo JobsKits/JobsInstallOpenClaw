@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 脚本自述：
 # - 脚本名称：【MacOS】install@OpenClaw.command
-# - 核心用途：执行“install@OpenClaw”对应的快捷打开任务。
+# - 核心用途：检查指定的 OpenClaw 源码仓库，按需准备 Homebrew、Node 和 pnpm。
 # - 影响范围：主要影响应用启动与路径跳转，不主动改写业务文件。
 # - 运行提示：运行后会先打印内置自述；终端模式按回车确认后继续，按 Ctrl+C 可取消。
 
@@ -789,7 +789,7 @@ jobs_terminal_style_bootstrap "$0" "$@"
 # <<< Jobs terminal style protection v1 <<<
 
 
-# 仅渲染自述：标题红色加粗，编号正文蓝色常规字重；非彩色终端输出纯文本。
+# 仅渲染自述：标题绿色加粗，正文绿色常规字重；非彩色终端输出纯文本。
 # >>> Jobs Homebrew install choice >>>
 # 输出安装诊断，避免混入返回的命令路径。
 # JOBS_INPUT_CHOICE_STYLE_BEGIN
@@ -1547,9 +1547,7 @@ jobs_brew_install_or_exit() {
 # <<< Jobs Homebrew install choice <<<
 jobs_intro_style() {
   local intro_color=0
-  if [ -t 1 ] && [ -n "${TERM:-}" ] && [ "${TERM:-}" != dumb ] &&
-     [ -z "${NO_COLOR+x}" ] && [ "${PLAIN_OUTPUT:-0}" != 1 ] &&
-     [ "${IS_SOURCETREE_RUNTIME:-0}" != 1 ]; then
+  if [ -t 1 ] && jobs_prompt_color_ready; then
     intro_color=1
   fi
   /usr/bin/awk -v color="$intro_color" -v role="${1:-body}" '
@@ -1563,9 +1561,9 @@ jobs_intro_style() {
       title = (!numbered && (role == "title" || heading))
       if (role == "auto" && !seen && !numbered) title = 1
       if ($0 !~ /^[[:space:]]*[=━─-]+[[:space:]]*$/) seen = 1
-      printf "%s%s%s\n", esc (title ? "[1;31m" : "[0;34m"), $0, esc "[0m"
+      printf "%s%s%s\n", esc (title ? "[1;32m" : "[0;32m"), $0, esc "[0m"
     }
-  ' | jobs_prompt_filter
+  ' | jobs_url_stream
 }
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]:-${(%):-%x}}")" && pwd)"
 SCRIPT_PATH="${SCRIPT_DIR}/$(basename -- "$0")"
@@ -1598,21 +1596,18 @@ print_logo() {
   info_echo "     Jobs Installer    "
   info_echo "======================="
 }
-# 封装 pause for enter 对应的独立处理逻辑。
-pause_for_enter() {
-  read -r "?$(jobs_prompt_render "按回车开始安装...")" _
-}
+
 # 展示脚本内置自述，并等待用户确认后执行。
 show_script_intro_and_wait() {
-  print -r -- '============================== 脚本内置自述 ==============================' | jobs_intro_style title
-  print -r -- '脚本名称：【MacOS】install@OpenClaw.command' | jobs_intro_style title
-  print -r -- '核心用途：执行“install@OpenClaw”对应的自动化任务。' | jobs_intro_style body
-  print -r -- '影响范围：可能修改当前项目、用户环境或脚本指定的目标。' | jobs_intro_style body
-  print -r -- '取消方式：确认前按 Ctrl+C 终止，不会继续执行后续业务。' | jobs_intro_style body
-  print -r -- '============================================================================' | jobs_intro_style title
-  echo "" | jobs_intro_style body
-  [[ -t 0 && -t 2 ]] || { print -u2 -r -- '请在可交互终端确认；未执行后续业务。'; return 2; }
-  read -r "?$(jobs_prompt_render "👉 已了解脚本用途与影响，按回车继续；按 Ctrl+C 取消：")" _ || return 130
+  print -r -- '【MacOS】install@OpenClaw' | jobs_intro_style title
+  print -r -- "检查指定的 OpenClaw 源码仓库，按需准备 Homebrew、Node 和 pnpm。" | jobs_intro_style body
+  print -r -- "构建并安装后台服务和全局 CLI，可能需要系统权限或调整 PATH。" | jobs_intro_style body
+  [[ -t 0 && -t 2 ]] || { print -u2 -r -- "请在交互终端确认。"; return 2; }
+  local jobs_intro_answer=''
+  while true; do
+    IFS= read -r "jobs_intro_answer?按回车继续，Ctrl+C 取消：" || return 130
+    [[ -z "$jobs_intro_answer" ]] && break
+  done
 }
 # 输出 show step 对应的说明与结果。
 show_step() {
@@ -1837,7 +1832,6 @@ main() {
   initialize_install_log # 确认后初始化本轮安装日志。
   print_logo # 显示安装器标识。
   ensure_basic_tools # 确认后核验 Git 与下载工具。
-  pause_for_enter # 继续前确认具体安装影响。
   show_step 1 "校验仓库" # 显示当前阶段及其职责。
   ask_repo # 定位并校验需要构建的源码仓库。
   show_step 2 "检查 Homebrew" # 显示当前阶段及其职责。
