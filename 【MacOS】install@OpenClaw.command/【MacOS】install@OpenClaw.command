@@ -770,6 +770,8 @@ jobs_terminal_style_bootstrap() {
        env | LC_ALL=C grep -qiE '^(SOURCETREE|SOURCE_TREE)'; then
         return 0
     fi
+    # Apple 终端支持 ANSI 文字颜色，跳过可能失答并吞掉按键的调色板查询。
+    [ "${TERM_PROGRAM:-}" = Apple_Terminal ] && return 0
     case ${JOBS_TERMINAL_STYLE_OWNER:-} in
         ''|*[!0-9]*) ;;
         *)
@@ -1605,7 +1607,7 @@ show_script_intro_and_wait() {
   [[ -t 0 && -t 2 ]] || { print -u2 -r -- "请在交互终端确认。"; return 2; }
   local jobs_intro_answer=''
   while true; do
-    IFS= read -r "jobs_intro_answer?按回车继续，Ctrl+C 取消：" || return 130
+    IFS= read -r "jobs_intro_answer?$(jobs_prompt_render '按回车继续，Ctrl+C 取消：')" || return 130
     [[ -z "$jobs_intro_answer" ]] && break
   done
 }
@@ -1648,7 +1650,7 @@ normalize_path() {
 ask_repo() {
   while true; do
     echo
-    jobs_prompt_output bold_echo "拖入 openclaw 仓库目录后回车："
+    jobs_prompt_output --question bold_echo "拖入 openclaw 仓库目录后回车："
     read -r input
     local p=$(normalize_path "$input")
 
@@ -1676,7 +1678,7 @@ install_homebrew() {
     jobs_brew_install_or_exit
   else
     jobs_brew_install_or_exit
-    jobs_prompt_output echo "👉 回车跳过升级 Homebrew，输入任意字符则升级"
+    jobs_prompt_output --question echo "👉 回车跳过升级 Homebrew，输入任意字符则升级"
     read -r c
     if [[ -n "$c" ]]; then
       jobs_brew_via_route brew update && jobs_brew_via_route brew upgrade && brew cleanup
