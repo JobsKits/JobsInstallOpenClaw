@@ -2,7 +2,7 @@
 # jobs-markdown-toc:start
 "/.jobs-markdown-toc/README.md" filter=jobs-markdown-toc
 "/README.md" filter=jobs-markdown-toc
-"/\343\200\220MacOS\343\200\221install@OpenClaw.command/README.md" filter=jobs-markdown-toc
+"/【MacOS】install@OpenClaw.command/README.md" filter=jobs-markdown-toc
 # jobs-markdown-toc:end
 
 # Public project website
